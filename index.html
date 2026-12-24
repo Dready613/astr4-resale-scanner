@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <title>ASTR4 — Resale Scanner</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark">A</span><div><strong>ASTR4</strong><small>RESALE INTELLIGENCE</small></div></div>
+      <span class="live"><i></i> SCANNER</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">IDENTIFY · SCREEN · VALUE</p>
+      <h1>Know what<br><em>you’re holding.</em></h1>
+      <p class="sub">Scan watches, jewellery, clothing and accessories. Get an evidence-led authenticity screen and resale estimate.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><p class="eyebrow">01 / CAPTURE</p><h2>Scan an item</h2></div><span class="step">01—02</span></div>
+      <div class="camera-wrap">
+        <video id="video" playsinline autoplay muted></video>
+        <img id="preview" alt="Selected item preview" hidden>
+        <div id="placeholder" class="placeholder"><span class="camera-icon">◎</span><b>Camera preview</b><small>Allow camera access, or upload a photo.</small></div>
+        <div class="frame frame-a"></div><div class="frame frame-b"></div>
+        <span id="cameraTag" class="camera-tag">BACK CAMERA</span>
+      </div>
+      <div class="capture-actions">
+        <button id="startCamera" class="btn btn-primary">Open camera</button>
+        <button id="capture" class="btn btn-secondary" disabled>Capture</button>
+        <label class="btn btn-secondary upload">Upload photo<input id="fileInput" type="file" accept="image/*" capture="environment"></label>
+      </div>
+      <p id="cameraStatus" class="hint">On mobile, camera access requires HTTPS or localhost.</p>
+    </section>
+
+    <section class="panel details">
+      <div class="panel-head"><div><p class="eyebrow">02 / CONTEXT</p><h2>Item details</h2></div></div>
+      <div class="field-grid">
+        <label>Category
+          <select id="category">
+            <option value="auto">Auto-detect</option><option>Watch</option><option>Ring / jewellery</option>
+            <option>Clothing</option><option>Handbag</option><option>Shoes</option><option>Accessory</option><option>Other</option>
+          </select>
+        </label>
+        <label>Condition
+          <select id="condition">
+            <option value="unknown">Not sure</option><option>New with tags / box</option>
+            <option>Excellent</option><option>Good</option><option>Fair / visible wear</option><option>Needs repair</option>
+          </select>
+        </label>
+        <label class="full">Currency
+          <select id="currency"><option value="EUR">EUR — Euro</option><option value="HUF">HUF — Hungarian forint</option><option value="USD">USD — US dollar</option><option value="GBP">GBP — Pound sterling</option><option value="CHF">CHF — Swiss franc</option>
+          </select>
+        </label>
+        <label class="full">Extra details <span class="optional">OPTIONAL</span>
+          <textarea id="notes" rows="3" placeholder="Brand guess, serial number, box/papers, where it came from…"></textarea>
+        </label>
+      </div>
+      <button id="analyze" class="btn btn-accent btn-wide" disabled>Analyze item <span>↗</span></button>
+      <p class="hint">Your photo is sent to the configured AI API for analysis. It is not saved by this app.</p>
+    </section>
+
+    <section id="results" class="panel results" hidden>
+      <div class="panel-head"><div><p class="eyebrow">ASSESSMENT COMPLETE</p><h2>Scan report</h2></div><button id="copy" class="copy-btn">Copy report</button></div>
+      <div id="report" class="report"></div>
+      <button id="newScan" class="btn btn-secondary btn-wide">Scan another item</button>
+    </section>
+
+    <footer><span>ASTR4 / FIELD TOOL 001</span><span>PRELIMINARY SCREEN — NOT CERTIFICATION</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
